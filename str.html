@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strona Szymka</title>
+    <link rel="stylesheet" href="stylestr.css">
+    <style>
+        body {
+    background-image: url('zdj.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: -1;
+}
+        .article-header {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .article-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .author-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .author-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .author-info strong {
+            color: #ffffff;
+            font-size: 15px;
+        }
+
+        .author-info small {
+            color: #777;
+            font-size: 12px;
+        }
+
+        .own-post-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4a4a4a 0%, #2a2a2a 100%);
+            color: #fff;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-left: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .article-image {
+            margin-top: 18px;
+        }
+
+        .comments-section {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 2px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .comments-title {
+            color: #ffffff;
+            font-size: 18px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .comment {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .comment-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .comment-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .comment-author {
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .comment-date {
+            color: #777;
+            font-size: 12px;
+            margin-left: auto;
+        }
+
+        .comment-content {
+            color: #c0c0c0;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .comment-form {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .comment-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            color: #ffffff;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        .comment-input:focus {
+            outline: none;
+            border-color: #666;
+            background: rgba(0, 0, 0, 0.5);
+            box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.05);
+        }
+
+        .comment-input::placeholder {
+            color: #666;
+        }
+
+        .comment-btn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #4a4a4a 0%, #2a2a2a 100%);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 13px;
+        }
+
+        .comment-btn:hover {
+            background: linear-gradient(135deg, #5a5a5a 0%, #3a3a3a 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .no-comments {
+            color: #777;
+            font-style: italic;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .toggle-comments {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #c0c0c0;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .toggle-comments:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .comments-container {
+            display: none;
+        }
+
+        .comments-container.active {
+            display: block;
+        }
+
+        .comment-count {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            margin-left: 8px;
+            font-weight: 600;
+        }
+
+        .my-articles-section {
+            margin-top: 30px;
+        }
+
+        .my-article {
+            background: linear-gradient(145deg, #252525, #1a1a1a);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .my-article:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+        }
+
+        .my-article h4 {
+            color: #ffffff;
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+
+        .my-article p {
+            color: #c0c0c0;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .my-article small {
+            color: #777;
+            font-size: 12px;
+        }
+
+        .delete-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, #dc3545 0%, #a02430 100%);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-transform: uppercase;
+        }
+
+        .delete-btn:hover {
+            background: linear-gradient(135deg, #c82333 0%, #8b1f2b 100%);
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.4);
+        }
+
+        .article-stats {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+            font-size: 13px;
+            color: #888;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .no-articles {
+            text-align: center;
+            color: #777;
+            padding: 40px 20px;
+            font-style: italic;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .pagination button {
+            padding: 10px 18px;
+            background: linear-gradient(135deg, #4a4a4a 0%, #2a2a2a 100%);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .pagination button:hover:not(:disabled) {
+            background: linear-gradient(135deg, #5a5a5a 0%, #3a3a3a 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .pagination button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .pagination button.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        .pagination-info {
+            color: #999;
+            font-size: 14px;
+            padding: 0 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container profile-container">
+        <header>
+            <h1>STRONA SZYMKA</h1>
+            <nav>
+ 
+            <nav>
+                <a href="#" onclick="showSection('home'); return false;">Home</a>
+                <a href="#" onclick="showSection('articles'); return false;">Artykuły</a>
+                <a href="#" onclick="showSection('new'); return false;">Napisz artykuł</a>
+                 <a href="admin_panel.html" id="adminPanelLink" style="display:none;">🛡️ Panel Admina</a>
+            </nav>
+        </header>
+
+        <section id="home">
+            <h2>Strona główna</h2>
+            <div class="profile-card">
+                <div class="profile-photo">
+                    <img id="profilePhoto" src="https://via.placeholder.com/120" alt="Zdjęcie profilowe">
+                    <input type="file" id="profileImageInput" accept="image/*" style="display: none;">
+                </div>
+                <div class="profile-info">
+                    <h3 id="userName">Użytkownik</h3>
+                    <p id="userEmail">email@example.com</p>
+                    <p>Twoich postów: <span id="postCount">0</span></p>
+                </div>
+                <button class="logout-btn" onclick="logout()">Wyloguj się</button>
+            </div>
+
+            <div class="my-articles-section">
+                <h2>Twoje Artykuły</h2>
+                <div id="myArticlesList"></div>
+            </div>
+        </section>
+
+        <section id="articles" class="hidden">
+            <h2>Wszystkie Artykuły</h2>
+            <div id="articlesList"></div>
+            <div class="pagination" id="pagination"></div>
+        </section>
+
+        <section id="new" class="hidden">
+            <h2>Napisz nowy artykuł</h2>
+            <div class="article-form">
+                <form id="articleForm">
+                    <div class="form-group">
+                        <label for="title">Tytuł artykułu</label>
+                        <input type="text" id="title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="content">Treść artykułu</label>
+                        <textarea id="content" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="image">Zdjęcie (opcjonalne)</label>
+                        <input type="file" id="image" accept="image/*">
+                    </div>
+                    <button type="submit">Zapisz artykuł</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        let currentUser = null;
+        let allPosts = [];
+        let commentCounts = {};
+        let currentPage = 1;
+        const postsPerPage = 10;
+
+        async function checkLogin() {
+            try {
+                const response = await fetch('get_user.php');
+                const data = await response.json();
+                
+                if (data.success) {
+                    currentUser = data.user;
+                    updateProfileInfo();
+                    loadMyArticles();
+                } else {
+                    window.location.href = 'index.html';
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                window.location.href = 'index.html';
+            }
+        }
+
+        function showSection(section) {
+            document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(section).classList.remove('hidden');
+            if (section === 'articles') {
+                currentPage = 1;
+                loadArticles();
+            }
+            if (section === 'home') loadMyArticles();
+        }
+
+        async function logout() {
+            try {
+                await fetch('logout.php');
+                window.location.href = 'index.html';
+            } catch (error) {
+                console.error('Error:', error);
+                window.location.href = 'index.html';
+            }
+        }
+
+        function updateProfileInfo() {
+            if (!currentUser) return;
+            
+            document.getElementById('userName').textContent = currentUser.username;
+            document.getElementById('userEmail').textContent = currentUser.email;
+            
+            if (currentUser.photo) {
+                document.getElementById('profilePhoto').src = currentUser.photo;
+            }
+            if (currentUser.is_admin) {
+        document.getElementById('adminPanelLink').style.display = 'inline-block';
+    }
+        }
+
+        async function loadCommentCounts() {
+            try {
+                const response = await fetch('get_comment_counts.php');
+                const data = await response.json();
+                
+                if (data.success) {
+                    commentCounts = {};
+                    data.counts.forEach(item => {
+                        commentCounts[item.post_id] = item.comment_count;
+                    });
+                }
+            } catch (error) {
+                console.error('Error loading comment counts:', error);
+            }
+        }
+
+        async function loadMyArticles() {
+            const container = document.getElementById('myArticlesList');
+            container.innerHTML = '<div class="loading">Ładowanie Twoich artykułów...</div>';
+
+            try {
+                await loadCommentCounts();
+                
+                const response = await fetch('get_posts.php');
+                const data = await response.json();
+
+                if (data.success) {
+                    const myPosts = data.posts.filter(post => post.user_id === currentUser.id);
+                    
+                    document.getElementById('postCount').textContent = myPosts.length;
+
+                    if (myPosts.length > 0) {
+                        container.innerHTML = '';
+                        myPosts.forEach(post => {
+                            const commentCount = commentCounts[post.id] || 0;
+                            
+                            const div = document.createElement('div');
+                            div.className = 'my-article';
+                            div.innerHTML = `
+                                <button class="delete-btn" onclick="deletePost(${post.id})">🗑️ Usuń</button>
+                                <h4>${post.title}</h4>
+                                <p>${post.content.substring(0, 150)}${post.content.length > 150 ? '...' : ''}</p>
+                                <div class="article-stats">
+                                    <span class="stat-item">📅 ${new Date(post.created_at).toLocaleDateString('pl-PL')}</span>
+                                    <span class="stat-item">💬 ${commentCount} komentarz${commentCount === 1 ? '' : (commentCount === 0 || commentCount >= 5 ? 'y' : 'e')}</span>
+                                </div>
+                            `;
+                            container.appendChild(div);
+                        });
+                    } else {
+                        container.innerHTML = '<div class="no-articles">Nie masz jeszcze żadnych artykułów. Napisz pierwszy!</div>';
+                    }
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                container.innerHTML = '<div class="no-articles">Błąd ładowania artykułów.</div>';
+            }
+        }
+
+        async function deletePost(postId) {
+            if (!confirm('Czy na pewno chcesz usunąć ten artykuł? Tej operacji nie można cofnąć!')) {
+                return;
+            }
+
+            try {
+                const response = await fetch('delete_post.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ post_id: postId })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    alert('Artykuł usunięty!');
+                    loadMyArticles();
+                } else {
+                    alert('Błąd: ' + data.message);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Błąd podczas usuwania artykułu!');
+            }
+        }
+
+        document.getElementById('profilePhoto').addEventListener('click', function() {
+            document.getElementById('profileImageInput').click();
+        });
+
+        document.getElementById('profileImageInput').addEventListener('change', async function() {
+            const file = this.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = async function() {
+                const photo = reader.result;
+                document.getElementById('profilePhoto').src = photo;
+
+                try {
+                    const response = await fetch('upload_photo.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ photo })
+                    });
+
+                    const data = await response.json();
+                    if (data.success) {
+                        currentUser.photo = data.photo_path;
+                        console.log('Zdjęcie zapisane:', data.photo_path);
+                        alert('Zdjęcie zapisane! Rozmiar: ' + (data.file_size / 1024).toFixed(2) + ' KB');
+                    } else {
+                        alert('Błąd: ' + data.message);
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    alert('Błąd podczas zapisywania zdjęcia!');
+                }
+            };
+            reader.readAsDataURL(file);
+        });
+
+        async function loadArticles() {
+            const container = document.getElementById('articlesList');
+            container.innerHTML = '<div class="loading">Ładowanie artykułów...</div>';
+
+            try {
+                await loadCommentCounts();
+                
+                const response = await fetch('get_posts.php');
+                const data = await response.json();
+
+                if (data.success && data.posts.length > 0) {
+                    allPosts = data.posts;
+                    displayArticlesPage(currentPage);
+                    renderPagination();
+                } else {
+                    container.innerHTML = '<p style="text-align: center; color: #999;">Brak artykułów. Napisz pierwszy!</p>';
+                    document.getElementById('pagination').innerHTML = '';
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                container.innerHTML = '<p style="text-align: center; color: #999;">Błąd ładowania artykułów.</p>';
+            }
+        }
+
+        function displayArticlesPage(page) {
+            const container = document.getElementById('articlesList');
+            container.innerHTML = '';
+            
+            const startIndex = (page - 1) * postsPerPage;
+            const endIndex = startIndex + postsPerPage;
+            const postsToShow = allPosts.slice(startIndex, endIndex);
+            
+            postsToShow.forEach(post => {
+                const isOwnPost = post.user_id === currentUser.id;
+                const commentCount = commentCounts[post.id] || 0;
+                
+                const div = document.createElement('div');
+                div.className = 'article';
+                div.innerHTML = `
+                    <div class="article-header">
+                        <div class="article-author">
+                            <img src="${post.user_photo || 'https://via.placeholder.com/40'}" 
+                                 alt="${post.username}" 
+                                 class="author-avatar">
+                            <div class="author-info">
+                                <strong>${post.username}</strong>
+                                ${isOwnPost ? '<span class="own-post-badge">Twój post</span>' : ''}
+                                <small>Dodano: ${new Date(post.created_at).toLocaleString('pl-PL')}</small>
+                            </div>
+                        </div>
+                    </div>
+                    <h3>${post.title}</h3>
+                    <p>${post.content}</p>
+                    ${post.image ? `<img src="${post.image}" alt="Zdjęcie artykułu" class="article-image">` : ''}
+                    
+                    <button class="toggle-comments" onclick="toggleComments(${post.id})">
+                        💬 Komentarze <span class="comment-count">${commentCount}</span>
+                    </button>
+                    
+                    <div class="comments-section comments-container" id="comments-${post.id}">
+                        <div class="comments-title">Komentarze:</div>
+                        <div id="comments-list-${post.id}">
+                            <div class="loading" style="padding: 15px;">Ładowanie komentarzy...</div>
+                        </div>
+                        
+                        <div class="comment-form">
+                            <input type="text" 
+                                   class="comment-input" 
+                                   id="comment-input-${post.id}" 
+                                   placeholder="Napisz komentarz...">
+                            <button class="comment-btn" onclick="addComment(${post.id})">
+                                Wyślij
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderPagination() {
+            const totalPages = Math.ceil(allPosts.length / postsPerPage);
+            const paginationContainer = document.getElementById('pagination');
+            
+            if (totalPages <= 1) {
+                paginationContainer.innerHTML = '';
+                return;
+            }
+            
+            let paginationHTML = '';
+        
+            paginationHTML += `
+                <button onclick="changePage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>
+                    ← Poprzednia
+                </button>
+            `;
+            
+          
+            const maxVisiblePages = 5;
+            let startPage = Math.max(1, currentPage - Math.floor(maxVisiblePages / 2));
+            let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+            
+           
+            if (endPage - startPage < maxVisiblePages - 1) {
+                startPage = Math.max(1, endPage - maxVisiblePages + 1);
+            }
+            
+           
+            if (startPage > 1) {
+                paginationHTML += `
+                    <button onclick="changePage(1)">1</button>
+                `;
+                if (startPage > 2) {
+                    paginationHTML += `<span class="pagination-info">...</span>`;
+                }
+            }
+            
+           
+            for (let i = startPage; i <= endPage; i++) {
+                paginationHTML += `
+                    <button 
+                        onclick="changePage(${i})" 
+                        class="${i === currentPage ? 'active' : ''}">
+                        ${i}
+                    </button>
+                `;
+            }
+            
+           
+            if (endPage < totalPages) {
+                if (endPage < totalPages - 1) {
+                    paginationHTML += `<span class="pagination-info">...</span>`;
+                }
+                paginationHTML += `
+                    <button onclick="changePage(${totalPages})">${totalPages}</button>
+                `;
+            }
+            
+           
+            paginationHTML += `
+                <button onclick="changePage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>
+                    Następna →
+                </button>
+            `;
+            
+           
+            paginationHTML += `
+                <span class="pagination-info">
+                    Strona ${currentPage} z ${totalPages} (${allPosts.length} artykułów)
+                </span>
+            `;
+            
+            paginationContainer.innerHTML = paginationHTML;
+        }
+
+        function changePage(page) {
+            const totalPages = Math.ceil(allPosts.length / postsPerPage);
+            
+            if (page < 1 || page > totalPages) {
+                return;
+            }
+            
+            currentPage = page;
+            displayArticlesPage(currentPage);
+            renderPagination();
+        }
+
+        async function toggleComments(postId) {
+            const commentsContainer = document.getElementById(`comments-${postId}`);
+            const button = event.target.closest('.toggle-comments');
+            
+            if (commentsContainer.classList.contains('active')) {
+                commentsContainer.classList.remove('active');
+                button.innerHTML = `💬 Komentarze <span class="comment-count">${commentCounts[postId] || 0}</span>`;
+            } else {
+                commentsContainer.classList.add('active');
+                button.innerHTML = `💬 Ukryj komentarze <span class="comment-count">${commentCounts[postId] || 0}</span>`;
+                await loadComments(postId);
+            }
+        }
+
+        async function loadComments(postId) {
+    const commentsListDiv = document.getElementById(`comments-list-${postId}`);
+    
+    try {
+        const response = await fetch(`get_comments.php?post_id=${postId}`);
+        const data = await response.json();
+
+        if (data.success && data.comments.length > 0) {
+            commentsListDiv.innerHTML = '';
+            data.comments.forEach(comment => {
+                const isOwnComment = comment.user_id === currentUser.id;
+                const commentDiv = document.createElement('div');
+                commentDiv.className = 'comment';
+                commentDiv.innerHTML = `
+                    <div class="comment-header">
+                        <img src="${comment.user_photo || 'https://via.placeholder.com/35'}" 
+                             alt="${comment.username}" 
+                             class="comment-avatar">
+                        <span class="comment-author">${comment.username}</span>
+                        <span class="comment-date">
+                            ${new Date(comment.created_at).toLocaleString('pl-PL')}
+                            ${comment.updated_at ? ' (edytowany)' : ''}
+                        </span>
+                        ${isOwnComment ? `
+                            <div class="comment-actions">
+                                
+                                <button class="delete-comment-btn" onclick="deleteComment(${comment.id}, ${postId})">
+                                    🗑️ Usuń
+                                </button>
+                            </div>
+                        ` : ''}
+                    </div>
+                    <div class="comment-content">${comment.content}</div>
+                `;
+                commentsListDiv.appendChild(commentDiv);
+            });
+        } else {
+            commentsListDiv.innerHTML = '<div class="no-comments">Brak komentarzy. Bądź pierwszy!</div>';
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        commentsListDiv.innerHTML = '<div class="no-comments">Błąd ładowania komentarzy.</div>';
+    }
+}
+
+        async function addComment(postId) {
+            const input = document.getElementById(`comment-input-${postId}`);
+            const content = input.value.trim();
+
+            if (!content) {
+                alert('Napisz coś w komentarzu!');
+                return;
+            }
+
+            try {
+                const response = await fetch('add_comment.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ post_id: postId, content })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    input.value = '';
+                    await loadCommentCounts();
+                    await loadComments(postId);
+                   
+                    const button = document.querySelector(`#comments-${postId}`).previousElementSibling;
+                    button.innerHTML = `💬 Ukryj komentarze <span class="comment-count">${commentCounts[postId] || 0}</span>`;
+                } else {
+                    alert('Błąd: ' + data.message);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Błąd podczas dodawania komentarza!');
+            }
+        }
+
+        document.getElementById('articleForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const title = document.getElementById('title').value.trim();
+            const content = document.getElementById('content').value.trim();
+            const fileInput = document.getElementById('image');
+            const file = fileInput.files[0];
+
+            let imageData = '';
+            if (file) {
+                imageData = await new Promise((resolve) => {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve(reader.result);
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            try {
+                const response = await fetch('upload_post_image.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ title, content, image: imageData })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    alert('Artykuł zapisany!');
+                    document.getElementById('articleForm').reset();
+                    showSection('home');
+                } else {
+                    alert('Błąd: ' + data.message);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Błąd podczas zapisywania artykułu!');
+            }
+        });
+
+        checkLogin();
+
+
+        async function deleteComment(commentId, postId) {
+    if (!confirm('Czy na pewno chcesz usunąć ten komentarz? Tej operacji nie można cofnąć!')) {
+        return;
+    }
+
+    try {
+        const response = await fetch('delete_comment.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ comment_id: commentId })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+          
+            await loadComments(postId);
+            
+           
+            await loadCommentCounts();
+            updateCommentCounter(postId);
+        } else {
+            alert('Błąd: ' + data.message);
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('Błąd podczas usuwania komentarza!');
+    }
+}
+
+async function editComment(commentId, postId, currentContent) {
+    const newContent = prompt('Edytuj komentarz:', currentContent);
+    
+    if (newContent === null || newContent.trim() === currentContent) {
+        return; 
+    }
+    
+    if (newContent.trim().length === 0) {
+        alert('Komentarz nie może być pusty!');
+        return;
+    }
+
+    try {
+        const response = await fetch('add_comment.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                action: 'edit',
+                comment_id: commentId,
+                content: newContent.trim()
+            })
+        });
+
+        const data = await response.json();
+
+        if (data.success) {
+            
+            await loadComments(postId);
+            alert('Komentarz zaktualizowany!');
+        } else {
+            alert('Błąd: ' + data.message);
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        alert('Błąd podczas edycji komentarza!');
+    }
+}
+
+function updateCommentCounter(postId) {
+    const button = document.querySelector(`#comments-${postId}`).previousElementSibling;
+    const commentCount = commentCounts[postId] || 0;
+    
+    if (document.getElementById(`comments-${postId}`).classList.contains('active')) {
+        button.innerHTML = `💬 Ukryj komentarze <span class="comment-count">${commentCount}</span>`;
+    } else {
+        button.innerHTML = `💬 Komentarze <span class="comment-count">${commentCount}</span>`;
+    }
+}
+    </script>
+</body>
+</html>

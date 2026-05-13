@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logowanie</title>
+    <link rel="stylesheet" href="styles_css.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Zaloguj się</h2>
+        <div id="loginMessage"></div>
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="loginUsername">Nazwa użytkownika</label>
+                <input type="text" id="loginUsername" required>
+            </div>
+            <div class="form-group">
+                <label for="loginPassword">Hasło</label>
+                <input type="password" id="loginPassword" required>
+            </div>
+            <button type="submit">Zaloguj się</button>
+        </form>
+        <div class="switch-link">
+            Nie masz konta? <a href="rej.html">Zarejestruj się</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const username = document.getElementById('loginUsername').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            const msgDiv = document.getElementById('loginMessage');
+
+            try {
+                const response = await fetch('login.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    msgDiv.innerHTML = '<div class="message success">' + data.message + '</div>';
+                    setTimeout(function() {
+                        window.location.href = 'str.html';
+                    }, 1000);
+                } else {
+                    msgDiv.innerHTML = '<div class="message error">' + data.message + '</div>';
+                }
+            } catch (error) {
+                msgDiv.innerHTML = '<div class="message error">Błąd połączenia z serwerem!</div>';
+                console.error('Error:', error);
+            }
+        });
+    </script>
+</body>
+</html>

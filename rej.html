@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rejestracja</title>
+    <link rel="stylesheet" href="stylerej.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Zarejestruj się</h2>
+        <div id="registerMessage"></div>
+        <form id="registerForm">
+            <div class="form-group">
+                <label for="regUsername">Nazwa użytkownika</label>
+                <input type="text" id="regUsername" required minlength="3">
+            </div>
+            <div class="form-group">
+                <label for="regEmail">Adres e-mail</label>
+                <input type="email" id="regEmail" required>
+            </div>
+            <div class="form-group">
+                <label for="regPassword">Hasło</label>
+                <input type="password" id="regPassword" required minlength="6">
+            </div>
+            <div class="form-group">
+                <label for="regPasswordConfirm">Potwierdź hasło</label>
+                <input type="password" id="regPasswordConfirm" required>
+            </div>
+            <button type="submit">Zarejestruj się</button>
+        </form>
+        <div class="switch-link">
+            Masz już konto? <a href="index.html">Zaloguj się</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const username = document.getElementById('regUsername').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const passwordConfirm = document.getElementById('regPasswordConfirm').value;
+
+            const msgDiv = document.getElementById('registerMessage');
+
+            if (password !== passwordConfirm) {
+                msgDiv.innerHTML = '<div class="message error">Hasła nie są identyczne!</div>';
+                return;
+            }
+
+            try {
+                const response = await fetch('register.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ username, email, password })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    msgDiv.innerHTML = '<div class="message success">' + data.message + '</div>';
+                    setTimeout(function() {
+                        window.location.href = 'index.html';
+                    }, 2000);
+                } else {
+                    msgDiv.innerHTML = '<div class="message error">' + data.message + '</div>';
+                }
+            } catch (error) {
+                msgDiv.innerHTML = '<div class="message error">Błąd połączenia z serwerem!</div>';
+                console.error('Error:', error);
+            }
+        });
+    </script>
+</body>
+</html>
